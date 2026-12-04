@@ -1,0 +1,29 @@
+# Godot 4
+.godot/
+/android/
+*.translation
+export.cfg
+export_credentials.cfg
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+*.tmp
+
+# Local caches and the user's original (undisguised) voice takes: never committed
+.fx_cache/
+
+# Builds, Python caches, Blender scratch output
+/export/
+__pycache__/
+/waveletNoiseTile.bin
+# Gameplay media is not a game asset
+gameplay/*.import
+gameplay/*.log
+# Third-party reference files: not ours to redistribute, stay on the dev PC
+docs/*.mp4
+docs/*.mp3
+docs/*.mp3.import
+docs/*.zip
+# Same text as the root CLAUDE.md
+docs/CLAUDE.md

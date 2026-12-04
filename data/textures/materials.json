@@ -1,0 +1,100 @@
+[
+  {
+    "slot": 0,
+    "name": "plain",
+    "source": "ambientCG Ground110 (CC0)",
+    "tone_srgb": [
+      0.43,
+      0.37,
+      0.31
+    ],
+    "tile_m": 3.0,
+    "normal_depth": 0.25,
+    "albedo_height": "0_plain_albedo_height.png",
+    "normal_rough": "0_plain_normal_rough.png"
+  },
+  {
+    "slot": 1,
+    "name": "rock",
+    "source": "ambientCG Rock061 (CC0)",
+    "tone_srgb": [
+      0.5,
+      0.4,
+      0.31
+    ],
+    "tile_m": 6.0,
+    "normal_depth": 0.6,
+    "albedo_height": "1_rock_albedo_height.png",
+    "normal_rough": "1_rock_normal_rough.png"
+  },
+  {
+    "slot": 2,
+    "name": "sand",
+    "source": "ambientCG Ground097 (CC0)",
+    "tone_srgb": [
+      0.62,
+      0.53,
+      0.41
+    ],
+    "tile_m": 4.0,
+    "normal_depth": 0.25,
+    "albedo_height": "2_sand_albedo_height.png",
+    "normal_rough": "2_sand_normal_rough.png"
+  },
+  {
+    "slot": 3,
+    "name": "earth",
+    "source": "ambientCG Ground079S (CC0)",
+    "tone_srgb": [
+      0.6,
+      0.51,
+      0.4
+    ],
+    "tile_m": 3.0,
+    "normal_depth": 0.3,
+    "albedo_height": "3_earth_albedo_height.png",
+    "normal_rough": "3_earth_normal_rough.png"
+  },
+  {
+    "slot": 4,
+    "name": "soil",
+    "source": "ambientCG Ground104 (CC0)",
+    "tone_srgb": [
+      0.45,
+      0.36,
+      0.27
+    ],
+    "tile_m": 3.0,
+    "normal_depth": 0.4,
+    "albedo_height": "4_soil_albedo_height.png",
+    "normal_rough": "4_soil_normal_rough.png"
+  },
+  {
+    "slot": 5,
+    "name": "bank",
+    "source": "ambientCG Ground094A (CC0)",
+    "tone_srgb": [
+      0.47,
+      0.41,
+      0.34
+    ],
+    "tile_m": 3.0,
+    "normal_depth": 0.4,
+    "albedo_height": "5_bank_albedo_height.png",
+    "normal_rough": "5_bank_normal_rough.png"
+  },
+  {
+    "slot": 6,
+    "name": "crop",
+    "source": "ambientCG Ground104 (CC0)",
+    "tone_srgb": [
+      0.27,
+      0.34,
+      0.15
+    ],
+    "tile_m": 3.0,
+    "normal_depth": 0.3,
+    "albedo_height": "6_crop_albedo_height.png",
+    "normal_rough": "6_crop_normal_rough.png"
+  }
+]

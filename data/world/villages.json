@@ -1,0 +1,38 @@
+{
+ "comment": "Village sites (extend_world.py); layouts in town.json 'villages' (build_villages.py).",
+ "villages": [
+  {
+   "name": "V1_SOUTH",
+   "centre_east_north": [
+    -6500.0,
+    -14700.0
+   ],
+   "radius_m": 180.0,
+   "blend_m": 100.0,
+   "pad_height_m": 702.49,
+   "height_std_before_m": 0.47
+  },
+  {
+   "name": "V2_EAST",
+   "centre_east_north": [
+    15500.0,
+    3000.0
+   ],
+   "radius_m": 180.0,
+   "blend_m": 100.0,
+   "pad_height_m": 846.64,
+   "height_std_before_m": 0.61
+  },
+  {
+   "name": "V3_WEST",
+   "centre_east_north": [
+    -18200.0,
+    -1300.0
+   ],
+   "radius_m": 180.0,
+   "blend_m": 100.0,
+   "pad_height_m": 734.83,
+   "height_std_before_m": 0.23
+  }
+ ]
+}

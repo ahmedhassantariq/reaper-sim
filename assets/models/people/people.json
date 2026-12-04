@@ -1,0 +1,42 @@
+{
+ "variants": {
+  "man_work": {
+   "tris": 6054,
+   "bytes": 1514276,
+   "height_m": 1.67
+  },
+  "man_casual_a": {
+   "tris": 5087,
+   "bytes": 1672112,
+   "height_m": 1.54
+  },
+  "man_casual_b": {
+   "tris": 4322,
+   "bytes": 1256052,
+   "height_m": 1.71
+  },
+  "man_old": {
+   "tris": 4978,
+   "bytes": 1310448,
+   "height_m": 1.65
+  },
+  "woman_a": {
+   "tris": 6009,
+   "bytes": 1764156,
+   "height_m": 1.4
+  },
+  "woman_b": {
+   "tris": 4995,
+   "bytes": 1642604,
+   "height_m": 1.53
+  }
+ },
+ "source": "MakeHuman (MPFB 2) via tools/models/make_people.py; CC0 base mesh/assets per MakeHuman license",
+ "animations": [
+  "walk",
+  "idle",
+  "down"
+ ],
+ "walk_speed_mps": 1.36,
+ "forward": "-Y in Blender = +Z in Godot"
+}

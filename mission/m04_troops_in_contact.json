@@ -1,0 +1,142 @@
+{
+  "id": "m04_troops_in_contact",
+  "order": 4,
+  "title": "TROOPS IN CONTACT",
+  "type": "CAS",
+  "area": "ROUTE GOLD  /  VILLAGE WEST",
+  "summary": "A friendly patrol is ambushed on the western piste. Take the 9-line from its JTAC, read it back, find the gun and strike it inside the attack heading.",
+  "situation": [
+    "VIPER 2, a mounted patrol of two vehicles and four soldiers with a JTAC (VIPER 2-1), has spent the morning at VILLAGE WEST and drives back east to the TOWN on ROUTE GOLD, the gravel piste.",
+    "An armed group (fictional) has fighters around the village. A patrol on the open piste is an easy target.",
+    "You are the patrol's air cover. If it is attacked, VIPER 2-1 runs the fight: he passes a 9-line, you read it back, find the target, and strike only when he clears you."
+  ],
+  "intel": [
+    "THREAT: small groups with a machine gun, firing from the open plain north of the piste and then running back into the village.",
+    "A 9-line arrives on the COMMS card: line 4 is the target's elevation, line 6 its coordinates (CUE L6 points the sensor there; it is marked on the map), line 8 where the friendlies are. Read back lines 4, 6 and the restrictions (READBACK).",
+    "Then find the target, crosshair on it at NARO or narrower, and call CONTACT. The JTAC confirms it, and you call IN (REQUEST CLEARANCE) on a run-in inside the final attack heading: the bearing from you to the target, shown live on the card."
+  ],
+  "roe": {
+    "weapons": "TIGHT",
+    "control": "JTAC",
+    "contact": "contact",
+    "cde_max": 1,
+    "civilian_max": 0,
+    "clearance_s": 120,
+    "friendly_min_m": 150,
+    "text": [
+      "WEAPONS TIGHT under JTAC control (VIPER 2-1, type 2): release only when cleared hot, after the readback and the CONTACT call, inside the final attack heading.",
+      "No clearance with friendlies within 150 m of the aim point. Any harm to VIPER 2 or to civilians, or a release outside the attack heading, ends the mission. No strikes inside the village."
+    ]
+  },
+  "controller": "VIPER 2-1",
+  "setting": {"day": 105, "utc": "10:10", "wind": [250, 10, 1], "time_limit_min": 45},
+  "aircraft": {"loadout": "hf4", "orbit_at": [-17300.0, -1400.0], "radius_m": 2800, "alt_ft": 15000, "cue": "viper_sp"},
+  "places": {
+    "viper_sp": {"near": [-18000.0, -1420.0], "label": "VIPER SP"},
+    "v_house": {"near": [-18150.0, -1300.0], "label": "", "hidden": true},
+    "f_house": {"near": [-18260.0, -1240.0], "label": "", "hidden": true},
+    "contact_pt": {"near": [-16600.0, -1525.0], "label": "", "hidden": true},
+    "mg_pos": {"near": [-16748.7, -1080.9], "label": "9L TGT", "hidden": true},
+    "rifle_pos": {"near": [-16700.0, -1100.0], "label": "", "hidden": true},
+    "v_edge": {"near": [-17850.0, -1250.0], "label": "", "hidden": true},
+    "town_w": {"near": [-8000.0, -1700.0], "label": "", "hidden": true}
+  },
+  "actors": {
+    "viper1": {"kind": "vehicle", "type": "pickup", "paint": [0.62, 0.56, 0.42], "park": "viper_sp", "friendly": true, "label": "VIPER 2 VEH 1"},
+    "viper2": {"kind": "vehicle", "type": "pickup", "paint": [0.62, 0.56, 0.42], "park": "viper_sp", "friendly": true, "label": "VIPER 2 VEH 2"},
+    "s1": {"kind": "person", "variant": "man_casual_a", "settlement": "V3_WEST", "home": "v_house", "friendly": true, "label": "VIPER 2-1"},
+    "s2": {"kind": "person", "variant": "man_work", "settlement": "V3_WEST", "home": "v_house", "friendly": true, "label": "VIPER 2 SOLDIER"},
+    "s3": {"kind": "person", "variant": "man_casual_b", "settlement": "V3_WEST", "home": "v_house", "friendly": true, "label": "VIPER 2 SOLDIER"},
+    "s4": {"kind": "person", "variant": "man_casual_a", "settlement": "V3_WEST", "home": "v_house", "friendly": true, "label": "VIPER 2 SOLDIER"},
+    "gunner": {"kind": "person", "variant": "man_work", "settlement": "V3_WEST", "home": "f_house", "hostile": true},
+    "assistant": {"kind": "person", "variant": "man_casual_b", "settlement": "V3_WEST", "home": "f_house", "hostile": true},
+    "rifleman": {"kind": "person", "variant": "man_casual_a", "settlement": "V3_WEST", "home": "f_house", "hostile": true}
+  },
+  "replies": [["READBACK", "READ BACK THE 9-LINE"], ["CONTACT", "CONTACT AT CROSSHAIR"], ["CLEAR", "IN, REQUEST CLEARANCE"], ["WILCO", "WILCO"]],
+  "objectives": [
+    {"id": "cover", "text": "Cover VIPER 2 on ROUTE GOLD until they are clear", "kind": "milestone", "required": true, "state": "active"},
+    {"id": "readback", "text": "Read back the 9-line: lines 4, 6 and the restrictions (READBACK)", "kind": "readback", "required": true, "state": "pending"},
+    {"id": "contact", "text": "Find the machine gun from line 6: crosshair on it (NARO or narrower), call CONTACT", "kind": "report",
+     "actor": "gunner", "reply": "CONTACT", "tol_m": 15, "max_fov": 1.6, "required": true, "state": "pending",
+     "ack": "THAT'S YOUR TARGET. CALL IN WITH YOUR HEADING.", "nack": "NEGATIVE, THAT'S NOT IT. FROM LINE 6, LOOK FOR THE MUZZLE FLASHES."},
+    {"id": "strike", "text": "Strike the machine gun when cleared hot, inside the final attack heading", "kind": "destroy", "actor": "gunner", "required": true, "state": "pending"},
+    {"id": "squirter", "text": "Optional: the rifleman running for the village, before he gets there (new clearance)", "kind": "destroy", "actor": "rifleman", "required": false}
+  ],
+  "events": [
+    {"id": "start", "when": {"t_min": 0}, "do": [
+      {"actor": "s1", "cmd": "seat", "car": "viper1"},
+      {"actor": "s2", "cmd": "seat", "car": "viper1"},
+      {"actor": "s3", "cmd": "seat", "car": "viper2"},
+      {"actor": "s4", "cmd": "seat", "car": "viper2"},
+      {"actor": "gunner", "cmd": "place", "place": "mg_pos", "pose": "idle", "face": "place:contact_pt"},
+      {"actor": "assistant", "cmd": "place", "place": "mg_pos", "off": [2.5, 1.5], "pose": "idle", "face": "place:contact_pt"},
+      {"actor": "rifleman", "cmd": "place", "place": "rifle_pos", "pose": "idle", "face": "place:contact_pt"},
+      {"radio": ["OPS", "R21, OPS. VIPER 2, A MOUNTED PATROL WITH A JTAC, IS LEAVING VILLAGE WEST EASTBOUND ON ROUTE GOLD. OVERWATCH HIM. IF HE CALLS FOR FIRE, YOU WORK FOR VIPER 2-1. WEAPONS TIGHT."]}]},
+    {"id": "roll", "when": {"t_min": 0.5}, "do": [
+      {"actor": "viper1", "cmd": "drive_to", "to": "place:town_w"},
+      {"radio": ["VIPER 2-1", "R21, VIPER 2-1. ROLLING EASTBOUND ON GOLD, TWO VEHICLES. KEEP YOUR EYES NORTH OF THE ROAD."]}]},
+    {"id": "roll2", "when": {"after": "roll", "delay_s": 4}, "do": [
+      {"actor": "viper2", "cmd": "drive_to", "to": "place:town_w"}]},
+    {"id": "ambush", "when": {"after": "roll2", "actor_near": ["viper1", "contact_pt", 250]}, "do": [
+      {"actor": "gunner", "cmd": "fire", "at": "actor:viper1", "pose": "kneel"},
+      {"actor": "assistant", "cmd": "fire", "at": "actor:viper1", "pose": "kneel"},
+      {"actor": "rifleman", "cmd": "fire", "at": "actor:viper2", "pose": "idle"},
+      {"actor": "viper1", "cmd": "halt"},
+      {"actor": "viper2", "cmd": "halt"},
+      {"radio": ["VIPER 2-1", "R21, VIPER 2-1! TROOPS IN CONTACT, MACHINE GUN FIRE FROM THE NORTH, FOUR HUNDRED METRES! STAND BY FOR NINE-LINE."]}]},
+    {"id": "dismount", "when": {"after": "ambush", "arrived": "viper2", "delay_s": 3}, "do": [
+      {"actor": "s1", "cmd": "place", "at": "actor:viper1", "off": [-3.0, 6.0]},
+      {"actor": "s2", "cmd": "place", "at": "actor:viper1", "off": [3.0, 7.0]},
+      {"actor": "s3", "cmd": "place", "at": "actor:viper2", "off": [-2.0, 6.5]},
+      {"actor": "s4", "cmd": "place", "at": "actor:viper2", "off": [4.0, 6.0]},
+      {"actor": "s1", "cmd": "fire", "at": "actor:gunner", "pose": "kneel"},
+      {"actor": "s2", "cmd": "fire", "at": "actor:gunner", "pose": "kneel"},
+      {"actor": "s3", "cmd": "fire", "at": "actor:gunner", "pose": "kneel"},
+      {"actor": "s4", "cmd": "fire", "at": "actor:rifleman", "pose": "kneel"}]},
+    {"id": "nine_line", "when": {"after": "ambush", "delay_s": 35}, "do": [
+      {"nine_line": {
+        "from": "VIPER 2-1", "target": "gunner", "cue": "mg_pos", "fah": [240, 300],
+        "lines": [["1-3", "N/A (TYPE 2)"], ["4", "2,430 FT MSL"], ["5", "2 FIGHTERS, MG, IN THE OPEN; 1 RIFLEMAN 50 M E"],
+                  ["6", "N 30°24'54.9\" W 005°46'09.6\""], ["7", "MARK: NONE"], ["8", "FRIENDLIES S 400 M"], ["9", "EGRESS N/A"]],
+        "remarks": "FAH 240-300. HELLFIRE. FRIENDLIES SOUTH: NO RUN-IN OVER OR TOWARD THEM. READ BACK 4, 6, RESTRICTIONS.",
+        "say": "R21, VIPER 2-1, NINE-LINE. LINES 1 TO 3 N/A. ELEVATION 2,430 FEET. TWO FIGHTERS WITH A MACHINE GUN IN THE OPEN, ONE RIFLEMAN 50 METRES EAST. N 30 24 54.9, W 005 46 09.6. MARK NONE. FRIENDLIES SOUTH 400. EGRESS N/A. FINAL ATTACK HEADING 240 TO 300. READ BACK 4, 6 AND RESTRICTIONS.",
+        "spoken": "R two-one, Viper two-one, nine-line. Lines one through three, N-A. Elevation two-four-three-zero feet. Two fighters with a machine gun in the open, one rifleman fifty metres east. North three-zero, two-four, five-four decimal nine. West zero-zero-five, four-six, zero-nine decimal six. Mark, none. Friendlies south, four hundred. Egress N-A. Final attack heading two-four-zero to three-zero-zero. Read back four, six and restrictions.",
+        "readback": "R21 READS BACK: ELEVATION 2,430 FEET. N 30 24 54.9, W 005 46 09.6. FINAL ATTACK HEADING 240 TO 300.",
+        "readback_spoken": "R two-one reads back. Elevation two-four-three-zero feet. North three-zero, two-four, five-four decimal nine. West zero-zero-five, four-six, zero-nine decimal six. Final attack heading two-four-zero to three-zero-zero.",
+        "ack": "READBACK CORRECT. CALL CONTACT ON THE MACHINE GUN."}},
+      {"objective": "readback", "set": "active"},
+      {"objective": "strike", "set": "active"}]},
+    {"id": "contact_on", "when": {"objective": "readback", "is": "done"}, "do": [
+      {"objective": "contact", "set": "active"}]},
+    {"id": "hits", "when": {"objective": "strike", "is": "done"}, "do": [
+      {"actor": "s1", "cmd": "cease"},
+      {"actor": "s2", "cmd": "cease"},
+      {"actor": "s3", "cmd": "cease"},
+      {"actor": "s4", "cmd": "cease"},
+      {"actor": "rifleman", "cmd": "cross", "to": "place:v_edge", "run": true},
+      {"actor": "assistant", "cmd": "cross", "to": "place:v_edge", "run": true},
+      {"objective": "squirter", "set": "active"},
+      {"radio": ["VIPER 2-1", "GOOD HITS, GOOD HITS! THE GUN IS DOWN. ONE SQUIRTER RUNNING WEST FOR THE VILLAGE. HE'S YOURS IF YOU CAN TAKE HIM IN THE OPEN."]}]},
+    {"id": "sq_home", "when": {"after": "hits", "actor_near": ["rifleman", "v_edge", 20]}, "do": [
+      {"actor": "rifleman", "cmd": "enter", "place": "f_house"},
+      {"actor": "assistant", "cmd": "enter", "place": "f_house"},
+      {"objective": "squirter", "set": "close"},
+      {"radio": ["VIPER 2-1", "SQUIRTER IS IN THE VILLAGE. LET HIM GO."]}]},
+    {"id": "clear", "when": {"after": "hits", "delay_s": 240}, "do": [
+      {"radio": ["VIPER 2-1", "R21, VIPER 2-1. CONTACT IS OVER, NO FRIENDLY CASUALTIES. MOUNTING UP. THANKS FOR THE SUPPORT."]},
+      {"objective": "cover", "set": "done"}]},
+    {"id": "withdraw", "when": {"after": "nine_line", "delay_s": 600, "objective": "strike", "is": "active"}, "do": [
+      {"actor": "gunner", "cmd": "cross", "to": "place:v_edge", "run": true},
+      {"actor": "assistant", "cmd": "cross", "to": "place:v_edge", "run": true},
+      {"actor": "rifleman", "cmd": "cross", "to": "place:v_edge", "run": true},
+      {"radio": ["VIPER 2-1", "R21, VIPER 2-1. THEY'RE BREAKING CONTACT, RUNNING WEST FOR THE VILLAGE. TAKE THE GUNNER BEFORE HE GETS THERE."]}]},
+    {"id": "gone", "when": {"after": "withdraw", "objective": "strike", "is": "active", "actor_near": ["gunner", "v_edge", 20]}, "do": [
+      {"actor": "gunner", "cmd": "enter", "place": "f_house"},
+      {"actor": "assistant", "cmd": "enter", "place": "f_house"},
+      {"actor": "rifleman", "cmd": "enter", "place": "f_house"},
+      {"radio": ["VIPER 2-1", "THEY'RE IN THE VILLAGE. WE'VE LOST THEM. NO STRIKES IN THE VILLAGE."]},
+      {"objective": "strike", "set": "failed"}]}
+  ],
+  "success": "R21, VIPER 2-1. GOOD WORK. MISSION COMPLETE.",
+  "failure": "R21, VIPER 2-1. THE ENEMY GOT AWAY. MISSION FAILED."
+}

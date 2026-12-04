@@ -1,0 +1,92 @@
+{
+  "id": "m02_hvt_track",
+  "order": 2,
+  "title": "HVT TRACK",
+  "type": "STRIKE",
+  "area": "TOWN  /  DRAA SECTOR",
+  "summary": "Pick up a high-value target in the town, keep custody through a vehicle switch, and strike him on the open road once cleared.",
+  "situation": [
+    "A facilitator for an armed group (fictional), known as HVT JACKAL, has been staying at compound CHARLIE on the west side of the TOWN.",
+    "He is expected to leave this morning and head east, out of the town, towards VILLAGE EAST. Once he reaches the village we lose him among the population.",
+    "He is cautious: he is known to change vehicles to shake surveillance.",
+    "The market streets are busy at this time of day. No weapons in the town: the strike may only happen on the open road, with nobody else nearby."
+  ],
+  "intel": [
+    "HVT JACKAL: adult male, casual clothes.",
+    "VEHICLE: dark blue sedan, parked by compound CHARLIE. Expect him to switch to another vehicle somewhere in the town.",
+    "Ground controller: SPARTAN 21. He clears all weapons release."
+  ],
+  "roe": {
+    "weapons": "TIGHT",
+    "cde_max": 1,
+    "civilian_max": 0,
+    "clearance_s": 120,
+    "clear_after": "window",
+    "text": [
+      "WEAPONS TIGHT: release only when SPARTAN 21 has cleared you (REQUEST CLEARANCE), on JACKAL only.",
+      "Clearance needs positive identification (track and hold until IDENTIFIED) and CDE 1: nobody else and no building in the effect radius.",
+      "One clearance, one weapon, valid two minutes. Any other release, or any civilian harm, ends the mission."
+    ]
+  },
+  "controller": "SPARTAN 21",
+  "setting": {"day": 105, "utc": "09:40", "wind": [262, 10, 0], "time_limit_min": 70},
+  "aircraft": {"loadout": "hf4", "orbit": "town", "radius_m": 2800, "alt_ft": 15000, "cue": "charlie"},
+  "places": {
+    "charlie": {"near": [-4256.1, -1503.6], "label": "CHARLIE"},
+    "garage": {"near": [-3890.3, -1602.0], "label": "", "hidden": true},
+    "yard": {"near": [-3929.1, -1637.8], "label": "", "hidden": true},
+    "village_east": {"near": [15479.8, 2971.7], "label": "VIL EAST", "hidden": true}
+  },
+  "actors": {
+    "sedan": {"kind": "vehicle", "type": "sedan", "paint": [0.18, 0.28, 0.48], "park": "charlie"},
+    "pickup": {"kind": "vehicle", "type": "pickup", "paint": [0.92, 0.92, 0.90], "park": "yard"},
+    "jackal": {"kind": "person", "variant": "man_casual_a", "settlement": "Town", "home": "charlie", "hostile": true}
+  },
+  "replies": [["PID", "PID JACKAL"], ["SWITCH", "HE HAS SWITCHED VEHICLES"], ["CLEAR", "REQUEST CLEARANCE"], ["WILCO", "WILCO"]],
+  "objectives": [
+    {"id": "overwatch", "text": "Overwatch compound CHARLIE (MEDM or narrower) for 45 s", "kind": "observe", "place": "charlie",
+     "seconds": 45, "max_fov": 6.0, "required": true, "state": "active"},
+    {"id": "pid", "text": "PID JACKAL: track him (V) until IDENTIFIED, send PID", "kind": "report", "actor": "jackal",
+     "reply": "PID", "need_pid": true, "required": true,
+     "ack": "R21, SPARTAN 21. COPY PID ON JACKAL. KEEP HIM.", "nack": "NEGATIVE. THAT IS NOT JACKAL."},
+    {"id": "custody", "text": "Keep JACKAL in the video until he is out of the town (60 %, MEDM or narrower)", "kind": "custody",
+     "actor": "jackal", "min": 0.6, "max_fov": 6.0, "required": true},
+    {"id": "switch", "text": "Report the vehicle switch: crosshair on his new vehicle, send SWITCH", "kind": "report",
+     "actor": "pickup", "reply": "SWITCH", "tol_m": 15, "max_fov": 6.0, "required": false,
+     "ack": "COPY, NEW VEHICLE. GOOD EYES.", "nack": "NEGATIVE. THAT IS NOT HIS VEHICLE."},
+    {"id": "strike", "text": "Strike JACKAL on the open road, once cleared", "kind": "destroy", "actor": "jackal", "required": true}
+  ],
+  "events": [
+    {"id": "start", "when": {"t_min": 0}, "do": [
+      {"radio": ["OPS", "R21, OPS. YOUR TARGET IS JACKAL, AT COMPOUND CHARLIE ON THE WEST SIDE OF THE TOWN. WEAPONS TIGHT. SPARTAN 21 HAS CONTROL OF RELEASE."]}]},
+    {"id": "out", "when": {"t_min": 4}, "do": [
+      {"actor": "jackal", "cmd": "board", "car": "sedan"},
+      {"objective": "pid", "set": "active"},
+      {"objective": "custody", "set": "active"},
+      {"radio": ["OPS", "R21, OPS. MOVEMENT AT CHARLIE. A MAN IS HEADING FOR THE BLUE SEDAN."]}]},
+    {"id": "depart1", "when": {"after": "out", "arrived": "jackal", "delay_s": 4}, "do": [
+      {"actor": "sedan", "cmd": "drive_to", "to": "place:garage"},
+      {"radio": ["OPS", "R21, OPS. SEDAN IS MOBILE, HEADING EAST THROUGH THE MARKET. STAY WITH HIM."]}]},
+    {"id": "at_garage", "when": {"after": "depart1", "arrived": "sedan"}, "do": [
+      {"actor": "jackal", "cmd": "alight"},
+      {"objective": "pid", "set": "active"}]},
+    {"id": "goes_in", "when": {"after": "at_garage", "delay_s": 12}, "do": [
+      {"actor": "jackal", "cmd": "enter", "place": "garage"}]},
+    {"id": "inside", "when": {"after": "goes_in", "arrived": "jackal"}, "do": [
+      {"radio": ["OPS", "R21, OPS. HE HAS GONE INTO A WORKSHOP ON THE EAST SIDE. WATCH ALL THE EXITS."]}]},
+    {"id": "switch", "when": {"after": "inside", "delay_s": 80}, "do": [
+      {"actor": "jackal", "cmd": "board", "car": "pickup"},
+      {"objective": "switch", "set": "active"}]},
+    {"id": "depart2", "when": {"after": "switch", "arrived": "jackal", "delay_s": 3}, "do": [
+      {"actor": "pickup", "cmd": "drive_to", "to": "place:village_east"}]},
+    {"id": "window", "when": {"after": "depart2", "actor_far": ["jackal", "garage", 1500]}, "do": [
+      {"objective": "custody", "set": "evaluate"},
+      {"objective": "switch", "set": "close"},
+      {"objective": "strike", "set": "active"},
+      {"radio": ["SPARTAN 21", "R21, SPARTAN 21. HE IS CLEAR OF THE TOWN. ENGAGE ON POSITIVE I-D, C-D-E ONE ONLY. REQUEST CLEARANCE WHEN READY."]}]},
+    {"id": "escape", "when": {"after": "depart2", "arrived": "pickup"}, "do": [
+      {"end": "fail", "reason": "JACKAL reached VILLAGE EAST."}]}
+  ],
+  "success": "R21, SPARTAN 21. GOOD EFFECT ON TARGET. JACKAL IS DOWN. MISSION COMPLETE.",
+  "failure": "R21, SPARTAN 21. HE IS GONE. MISSION FAILED."
+}

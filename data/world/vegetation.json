@@ -1,0 +1,16 @@
+{
+ "comment": "float32 LE records [type, x, y, z, yaw, scale], Godot axes. Built by tools/world/scatter_vegetation.py.",
+ "types": [
+  "palm",
+  "acacia",
+  "bush",
+  "boulder"
+ ],
+ "counts": {
+  "palm": 74994,
+  "acacia": 9847,
+  "bush": 253748,
+  "boulder": 270113
+ },
+ "stride": 6
+}

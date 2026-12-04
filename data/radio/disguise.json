@@ -1,0 +1,18 @@
+{
+ "OPS": {
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "SPARTAN 21": {
+  "pitch": -4.5,
+  "formant": -3.0
+ },
+ "INTEL": {
+  "pitch": 2.0,
+  "formant": 2.5
+ },
+ "R21": {
+  "pitch": 1.5,
+  "formant": 1.5
+ }
+}

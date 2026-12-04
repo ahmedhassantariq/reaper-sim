@@ -1,0 +1,116 @@
+{
+  "id": "m03_convoy_overwatch",
+  "order": 3,
+  "title": "CONVOY OVERWATCH",
+  "type": "ISR / ROUTE",
+  "area": "ROUTE BLUE  /  DRAA SECTOR",
+  "summary": "Clear the highway ahead of a friendly convoy: find the team planting a roadside bomb and report it before DUSTY reaches it.",
+  "situation": [
+    "A friendly logistics convoy, callsign DUSTY 1 (four vehicles), is moving north on ROUTE BLUE from VILLAGE SOUTH to the TOWN this morning.",
+    "ROUTE BLUE is a single paved road through open desert. An armed group (fictional) has been seeding it with roadside bombs; a team usually drives out from the town, digs in a device at the verge and leaves within minutes.",
+    "Your job is route overwatch: search the road ahead of DUSTY, find any emplacement team or freshly disturbed earth, and report the device before the convoy gets there."
+  ],
+  "intel": [
+    "THREAT: an emplacement team of two men in a light vehicle. They dig at the road edge for several minutes. Disturbed earth stays visible as a dark patch at NARO / ULTN.",
+    "DUSTY 1: four sand-coloured vehicles, departs VILLAGE SOUTH at about 12 minutes. It will hold short as soon as you report a device.",
+    "ROUTE BLUE between the TOWN and VILLAGE SOUTH is ~14 km. Search it in NARO; confirm in NARO or narrower before you report (crosshair on the device, send IED)."
+  ],
+  "roe": {
+    "weapons": "TIGHT",
+    "cde_max": 1,
+    "civilian_max": 0,
+    "clearance_s": 120,
+    "clear_after": "halt",
+    "friendly_min_m": 300,
+    "text": [
+      "WEAPONS TIGHT: release only when OPS has cleared you (REQUEST CLEARANCE), on the emplacement team only, after the device has been reported.",
+      "No clearance with DUSTY within 300 m of the aim point. Any harm to DUSTY or to civilians ends the mission."
+    ]
+  },
+  "controller": "OPS",
+  "setting": {"day": 105, "utc": "07:20", "wind": [262, 8, 0], "time_limit_min": 60},
+  "aircraft": {"loadout": "hf4", "orbit_at": [-5500.0, -3950.0], "radius_m": 2800, "alt_ft": 15000, "cue": "town_gate"},
+  "places": {
+    "town_gate": {"near": [-4242.4, -1734.7], "label": "", "hidden": true},
+    "team_house": {"near": [-3960.0, -1790.0], "label": "", "hidden": true},
+    "staging": {"near": [-6427.0, -14600.0], "label": "DUSTY SP"},
+    "ied_site": {"near": [-6948.2, -6325.5], "label": "", "hidden": true},
+    "road_pt": {"near": [-6942.7, -6325.8], "label": "", "hidden": true},
+    "lookout": {"near": [-6948.6, -6343.5], "label": "", "hidden": true},
+    "south_look": {"near": [-6947.7, -6725.7], "label": "", "hidden": true}
+  },
+  "actors": {
+    "teamcar": {"kind": "vehicle", "type": "pickup", "paint": [0.70, 0.71, 0.72], "park": "team_house"},
+    "dusty4": {"kind": "vehicle", "type": "truck", "paint": [0.62, 0.56, 0.42], "park": "staging", "friendly": true, "label": "DUSTY 1-4"},
+    "dusty3": {"kind": "vehicle", "type": "pickup", "paint": [0.62, 0.56, 0.42], "park": "staging", "friendly": true, "label": "DUSTY 1-3"},
+    "dusty2": {"kind": "vehicle", "type": "truck", "paint": [0.62, 0.56, 0.42], "park": "staging", "friendly": true, "label": "DUSTY 1-2"},
+    "dusty1": {"kind": "vehicle", "type": "pickup", "paint": [0.62, 0.56, 0.42], "park": "staging", "friendly": true, "label": "DUSTY 1-1"},
+    "digger": {"kind": "person", "variant": "man_work", "settlement": "Town", "home": "team_house", "hostile": true},
+    "spotter": {"kind": "person", "variant": "man_casual_b", "settlement": "Town", "home": "team_house", "hostile": true}
+  },
+  "replies": [["IED", "IED AT CROSSHAIR"], ["REPORT", "REPORT LOCATION AT CROSSHAIR"], ["CLEAR", "REQUEST CLEARANCE"], ["WILCO", "WILCO"]],
+  "objectives": [
+    {"id": "ied", "text": "Find the device on ROUTE BLUE before DUSTY reaches it: crosshair on it (NARO or narrower), send IED", "kind": "report",
+     "place": "ied_site", "reply": "IED", "tol_m": 12, "max_fov": 1.6, "required": true, "state": "active",
+     "ack": "COPY IED. DUSTY 1, HOLD SHORT. EOD IS ROLLING.", "nack": "NEGATIVE. NOTHING THERE. KEEP LOOKING."},
+    {"id": "convoy", "text": "Get DUSTY through: hold short until EOD has cleared the device", "kind": "milestone", "required": true, "state": "active"},
+    {"id": "bedown", "text": "Where did the team go? Crosshair on the house, send REPORT", "kind": "report",
+     "place": "team_house", "reply": "REPORT", "tol_m": 15, "max_fov": 6.0, "required": false,
+     "ack": "COPY. TEAM BEDDOWN LOGGED.", "nack": "NEGATIVE. THAT IS NOT WHERE THEY WENT."},
+    {"id": "strike", "text": "Optional: strike the emplacement team once cleared", "kind": "destroy", "actor": "digger", "required": false}
+  ],
+  "events": [
+    {"id": "start", "when": {"t_min": 0}, "do": [
+      {"radio": ["OPS", "R21, OPS. DUSTY 1 DEPARTS VILLAGE SOUTH IN ABOUT ONE TWO MINUTES, NORTHBOUND ON ROUTE BLUE. SWEEP THE ROUTE AHEAD OF HIM AND REPORT ANY DEVICE. WEAPONS TIGHT."]}]},
+    {"id": "team_go", "when": {"t_min": 1}, "do": [
+      {"actor": "digger", "cmd": "board", "car": "teamcar"},
+      {"actor": "spotter", "cmd": "board", "car": "teamcar"}]},
+    {"id": "a_in", "when": {"after": "team_go", "arrived": "digger"}, "do": []},
+    {"id": "depart", "when": {"after": "a_in", "arrived": "spotter", "delay_s": 3}, "do": [
+      {"actor": "teamcar", "cmd": "drive_to", "to": "place:staging"},
+      {"radio": ["INTEL", "R21, INTEL. CHATTER FROM THE TOWN. A TEAM IS MOVING OUT TO THE ROAD. NO VEHICLE DESCRIPTION."]}]},
+    {"id": "stop", "when": {"after": "depart", "actor_near": ["teamcar", "ied_site", 140]}, "do": [
+      {"actor": "teamcar", "cmd": "halt"}]},
+    {"id": "out", "when": {"after": "stop", "arrived": "teamcar", "delay_s": 5}, "do": [
+      {"actor": "digger", "cmd": "walk_to", "to": "place:ied_site"},
+      {"actor": "spotter", "cmd": "walk_to", "to": "place:lookout"}]},
+    {"id": "dig", "when": {"after": "out", "arrived": "digger"}, "do": [
+      {"actor": "digger", "cmd": "pose", "pose": "dig", "face": "place:road_pt"},
+      {"mark": "ied_site", "size": [2.6, 1.6]},
+      {"objective": "strike", "set": "active"}]},
+    {"id": "watch", "when": {"after": "out", "arrived": "spotter"}, "do": [
+      {"actor": "spotter", "cmd": "pose", "pose": "idle", "face": "place:south_look"}]},
+    {"id": "dug", "when": {"after": "dig", "delay_s": 420}, "do": [
+      {"actor": "digger", "cmd": "board", "car": "teamcar"},
+      {"actor": "spotter", "cmd": "board", "car": "teamcar"}]},
+    {"id": "b_in", "when": {"after": "dug", "arrived": "digger"}, "do": []},
+    {"id": "away", "when": {"after": "b_in", "arrived": "spotter", "delay_s": 3}, "do": [
+      {"actor": "teamcar", "cmd": "u_turn"},
+      {"actor": "teamcar", "cmd": "drive_to", "to": "place:team_house"},
+      {"objective": "bedown", "set": "active"}]},
+    {"id": "home", "when": {"after": "away", "arrived": "teamcar", "delay_s": 4}, "do": [
+      {"actor": "digger", "cmd": "enter", "place": "team_house"},
+      {"actor": "spotter", "cmd": "enter", "place": "team_house"}]},
+    {"id": "convoy_go", "when": {"t_min": 12}, "do": [
+      {"actor": "dusty1", "cmd": "drive_to", "to": "place:town_gate"},
+      {"radio": ["DUSTY 1", "OPS, DUSTY 1. ROLLING, NORTHBOUND ON BLUE."]}]},
+    {"id": "go2", "when": {"after": "convoy_go", "delay_s": 5}, "do": [{"actor": "dusty2", "cmd": "drive_to", "to": "place:town_gate"}]},
+    {"id": "go3", "when": {"after": "convoy_go", "delay_s": 10}, "do": [{"actor": "dusty3", "cmd": "drive_to", "to": "place:town_gate"}]},
+    {"id": "go4", "when": {"after": "convoy_go", "delay_s": 15}, "do": [{"actor": "dusty4", "cmd": "drive_to", "to": "place:town_gate"}]},
+    {"id": "halt", "when": {"after": "go4", "objective": "ied", "is": "done"}, "do": [
+      {"actor": "dusty1", "cmd": "halt"},
+      {"actor": "dusty2", "cmd": "halt"},
+      {"actor": "dusty3", "cmd": "halt"},
+      {"actor": "dusty4", "cmd": "halt"},
+      {"radio": ["DUSTY 1", "DUSTY 1, COPY. HOLDING SHORT. WAITING ON EOD."]}]},
+    {"id": "eod", "when": {"after": "halt", "delay_s": 600}, "do": [
+      {"radio": ["OPS", "R21, OPS. EOD HAS THE DEVICE. ROUTE BLUE IS OPEN. GOOD WORK."]},
+      {"objective": "convoy", "set": "done"}]},
+    {"id": "boom", "when": {"after": "convoy_go", "objective": "ied", "is": "active", "actor_near": ["dusty1", "ied_site", 40]}, "do": [
+      {"blast": "actor:dusty1", "kind": "IED"},
+      {"radio": ["DUSTY 1", "CONTACT IED, CONTACT IED! DUSTY 1-1 IS HIT!"]},
+      {"objective": "ied", "set": "failed"}]}
+  ],
+  "success": "R21, OPS. DUSTY IS THROUGH. MISSION COMPLETE.",
+  "failure": "R21, OPS. DUSTY HIT THE DEVICE. MISSION FAILED."
+}

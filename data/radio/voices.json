@@ -1,0 +1,31 @@
+{
+  "comment": "Radio voices per callsign (ElevenLabs library voices). Used by tools/sfx/radio_lines.py. model: for --generate through the REST API; the shipped lines were made with eleven_v4.",
+  "model": "eleven_multilingual_v2",
+  "default": "OPS",
+  "callsigns": {
+    "OPS": {
+      "name": "Jake - Trustworthy and Confident",
+      "voice_id": "x2kwxzPD761p8CXopyE5"
+    },
+    "INTEL": {
+      "name": "Mel - professional, British",
+      "voice_id": "S4nguEX1VTAu3fNbnGzT"
+    },
+    "SPARTAN 21": {
+      "name": "Jerry B. - Military Commander",
+      "voice_id": "TxWZERZ5Hc6h9dGxVmXa"
+    },
+    "R21": {
+      "name": "Patrick W - Calm and friendly",
+      "voice_id": "XbHpR9wVc9EAgFfXjWJy"
+    },
+    "DUSTY 1": {
+      "name": "Rolando - strong, authoritative",
+      "voice_id": "6PBHdlpKVQ70t6tnDUYF"
+    },
+    "VIPER 2-1": {
+      "name": "Rob - Military Podcast Host",
+      "voice_id": "hWhGhek2FTOGZaByvSGa"
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+ "source": "Desert Mud Concrete House Lowpoly by 00amza (Sketchfab), CC-BY-4.0",
+ "variants": [
+  {
+   "name": "h0_concrete",
+   "shape": 0,
+   "skin": "concrete",
+   "size_xyz": [
+    8.08,
+    6.76,
+    8.51
+   ],
+   "triangles": 1159
+  },
+  {
+   "name": "h0_desert",
+   "shape": 0,
+   "skin": "desert",
+   "size_xyz": [
+    8.08,
+    6.76,
+    8.51
+   ],
+   "triangles": 1159
+  },
+  {
+   "name": "h1_concrete",
+   "shape": 1,
+   "skin": "concrete",
+   "size_xyz": [
+    4.26,
+    3.58,
+    8.51
+   ],
+   "triangles": 579
+  },
+  {
+   "name": "h1_desert",
+   "shape": 1,
+   "skin": "desert",
+   "size_xyz": [
+    4.26,
+    3.58,
+    8.51
+   ],
+   "triangles": 579
+  },
+  {
+   "name": "h2_concrete",
+   "shape": 2,
+   "skin": "concrete",
+   "size_xyz": [
+    5.64,
+    3.37,
+    7.78
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "h2_desert",
+   "shape": 2,
+   "skin": "desert",
+   "size_xyz": [
+    5.64,
+    3.37,
+    7.78
+   ],
+   "triangles": 208
+  },
+  {
+   "name": "h3_concrete",
+   "shape": 3,
+   "skin": "concrete",
+   "size_xyz": [
+    8.08,
+    3.37,
+    8.51
+   ],
+   "triangles": 292
+  },
+  {
+   "name": "h3_desert",
+   "shape": 3,
+   "skin": "desert",
+   "size_xyz": [
+    8.08,
+    3.37,
+    8.51
+   ],
+   "triangles": 292
+  },
+  {
+   "name": "h4_concrete",
+   "shape": 4,
+   "skin": "concrete",
+   "size_xyz": [
+    4.25,
+    6.55,
+    9.58
+   ],
+   "triangles": 793
+  },
+  {
+   "name": "h4_desert",
+   "shape": 4,
+   "skin": "desert",
+   "size_xyz": [
+    4.25,
+    6.55,
+    9.58
+   ],
+   "triangles": 793
+  },
+  {
+   "name": "h5_concrete",
+   "shape": 5,
+   "skin": "concrete",
+   "size_xyz": [
+    8.08,
+    6.58,
+    8.51
+   ],
+   "triangles": 723
+  },
+  {
+   "name": "h5_desert",
+   "shape": 5,
+   "skin": "desert",
+   "size_xyz": [
+    8.08,
+    6.58,
+    8.51
+   ],
+   "triangles": 723
+  }
+ ]
+}

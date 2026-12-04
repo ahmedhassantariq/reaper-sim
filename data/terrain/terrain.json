@@ -1,0 +1,27 @@
+{
+  "source": "Copernicus_DSM_COG_10_N30_00_W006_00_DEM.tif",
+  "dem": "Copernicus GLO-30 DSM (surface model: includes canopy/buildings)",
+  "centre_lat": 30.425,
+  "centre_lon": -5.595,
+  "size_m": 49152.0,
+  "step_m": 16.0,
+  "samples": 3072,
+  "height_min_m": 652.0323486328125,
+  "height_max_m": 1569.10302734375,
+  "base_height_m": 701.9989013671875,
+  "edge_blend_m": 3000.0,
+  "play_area_m": 40000.0,
+  "vertex_spacing_m": 4.0,
+  "control": "control.bin.z: zlib(uint32 LE, M x M, M = size / vertex_spacing), Terrain3D control-map bits",
+  "material_share": {
+    "plain": 0.9185,
+    "rock": 0.0504,
+    "sand": 0.0253,
+    "earth": 0.0018,
+    "soil": 0.0013,
+    "bank": 0.0009,
+    "crop": 0.0018
+  },
+  "sample_offset_m": 6.0,
+  "layout": "uint16 LE, row 0 = north edge, col 0 = west edge, sample k at k*step + sample_offset_m from the edge"
+}

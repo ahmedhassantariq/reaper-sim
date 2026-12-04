@@ -1,0 +1,77 @@
+{
+  "id": "m01_pattern_of_life",
+  "order": 1,
+  "title": "PATTERN OF LIFE",
+  "type": "ISR",
+  "area": "VILLAGE WEST  /  DRAA SECTOR",
+  "summary": "Watch a village compound, identify a courier when he leaves, follow his vehicle to where he beds down.",
+  "situation": [
+    "A courier for an armed group (fictional) is believed to be staying at compound ALPHA, on the dead-end lane just west of the centre of VILLAGE WEST.",
+    "He is expected to drive to the TOWN this morning. Where he goes there is what we want: it may lead to the people he works for.",
+    "This is an observation sortie. You carry no weapons and nobody is to be engaged."
+  ],
+  "intel": [
+    "COURIER: adult male, dark work clothes, about 30.",
+    "VEHICLE: white pickup, parked by compound ALPHA since last night.",
+    "Other men in the village dress alike and white pickups are common: confirm by where he comes from, not by looks alone."
+  ],
+  "roe": {
+    "weapons": "HOLD",
+    "civilian_max": 0,
+    "text": ["WEAPONS HOLD: no weapons release for any reason.", "Report only. Positive identification before any report: track the man (V) and hold him at ULTN until the tracker reads IDENTIFIED."]
+  },
+  "controller": "OPS",
+  "setting": {"day": 105, "utc": "07:00", "wind": [262, 12, 0], "time_limit_min": 75},
+  "aircraft": {"loadout": "clean", "orbit": "V3_WEST", "radius_m": 2800, "alt_ft": 15000, "cue": "alpha"},
+  "places": {
+    "alpha": {"near": [-18248.5, -1298.0], "label": "ALPHA"},
+    "bravo": {"near": [-4094.4, -1554.1], "label": "", "hidden": true}
+  },
+  "actors": {
+    "pickup": {"kind": "vehicle", "type": "pickup", "paint": [0.92, 0.92, 0.90], "park": "alpha"},
+    "courier": {"kind": "person", "variant": "man_work", "settlement": "V3_WEST", "home": "alpha"}
+  },
+  "replies": [["PID", "PID COURIER AT CROSSHAIR"], ["REPORT", "REPORT LOCATION AT CROSSHAIR"], ["WILCO", "WILCO"]],
+  "objectives": [
+    {"id": "overwatch", "text": "Overwatch compound ALPHA (MEDM or narrower) for 1 min", "kind": "observe", "place": "alpha",
+     "seconds": 60, "max_fov": 6.0, "required": true, "state": "active"},
+    {"id": "pid", "text": "PID the courier: track him (V) until IDENTIFIED, send PID", "kind": "report", "actor": "courier",
+     "reply": "PID", "need_pid": true, "required": true,
+     "ack": "COPY PID. THAT IS OUR COURIER. MAINTAIN CUSTODY.", "nack": "NEGATIVE. THAT IS NOT THE COURIER."},
+    {"id": "custody", "text": "Keep the courier in the video on his way (70 % of the time, MEDM or narrower)", "kind": "custody",
+     "actor": "courier", "min": 0.7, "max_fov": 6.0, "required": true},
+    {"id": "bedown", "text": "Report the compound he goes into: crosshair on it, send REPORT", "kind": "report", "place": "bravo",
+     "reply": "REPORT", "tol_m": 30, "max_fov": 6.0, "required": true,
+     "ack": "COPY. BEDDOWN LOCATION LOGGED.", "nack": "NEGATIVE. THAT IS NOT WHERE HE WENT IN."}
+  ],
+  "events": [
+    {"id": "start", "when": {"t_min": 0}, "do": [
+      {"radio": ["OPS", "R21, OPS. YOU ARE ON STATION OVER VILLAGE WEST. ESTABLISH OVERWATCH OF COMPOUND ALPHA, MARKED ON YOUR MAP. WEAPONS HOLD."]}]},
+    {"id": "sigint", "when": {"t_min": 3}, "do": [
+      {"radio": ["INTEL", "R21, INTEL. COURIER'S PHONE IS ACTIVE AT ALPHA. EXPECT MOVEMENT IN THE NEXT FIVE MINUTES."]}]},
+    {"id": "out", "when": {"t_min": 8}, "do": [
+      {"actor": "courier", "cmd": "walk_to", "to": "actor:pickup", "then": "stay"},
+      {"objective": "pid", "set": "active"},
+      {"objective": "custody", "set": "active"},
+      {"radio": ["INTEL", "R21, INTEL. PHONE IS MOVING. HE SHOULD BE COMING OUT NOW."]}]},
+    {"id": "board", "when": {"after": "out", "delay_s": 100}, "do": [
+      {"actor": "courier", "cmd": "board", "car": "pickup"}]},
+    {"id": "depart", "when": {"after": "board", "arrived": "courier", "delay_s": 4}, "do": [
+      {"actor": "pickup", "cmd": "drive_to", "to": "place:bravo"},
+      {"objective": "pid", "set": "pending"},
+      {"radio": ["OPS", "R21, OPS. PICKUP IS MOBILE. STAY WITH IT. LOITER AT SPI WILL KEEP YOU OVERHEAD."]}]},
+    {"id": "alight", "when": {"after": "depart", "arrived": "pickup"}, "do": [
+      {"actor": "courier", "cmd": "alight"},
+      {"objective": "pid", "set": "active"},
+      {"radio": ["OPS", "R21, OPS. VEHICLE HAS STOPPED. WATCH WHO GETS OUT."]}]},
+    {"id": "goes_in", "when": {"after": "alight", "delay_s": 40}, "do": [
+      {"actor": "courier", "cmd": "enter", "place": "bravo"}]},
+    {"id": "inside", "when": {"after": "goes_in", "arrived": "courier"}, "do": [
+      {"objective": "pid", "set": "close"},
+      {"objective": "custody", "set": "evaluate"},
+      {"objective": "bedown", "set": "active"},
+      {"radio": ["OPS", "R21, OPS. LOOKS LIKE HE HAS GONE INSIDE. REPORT THE COMPOUND."]}]}
+  ],
+  "success": "R21, OPS. GOOD WORK. BEDDOWN LOCATION PASSED TO INTEL. MISSION COMPLETE.",
+  "failure": "R21, OPS. WE'VE LOST HIM. MISSION FAILED. RETURN TO THE ORBIT."
+}

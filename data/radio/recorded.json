@@ -1,0 +1,158 @@
+{
+ "6295e965f27e": {
+  "number": 1,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "a44d04dcec38": {
+  "number": 2,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "38246b3c59a9": {
+  "number": 3,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "d8c707223ed5": {
+  "number": 4,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "0e989b0b6af2": {
+  "number": 5,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "0b5acfd817a9": {
+  "number": 6,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "dbb2b6ecd688": {
+  "number": 7,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "a6b43b0138dc": {
+  "number": 8,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "db681b1fc7a0": {
+  "number": 9,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "c328d5ba9de0": {
+  "number": 10,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "f3dd69af7bb9": {
+  "number": 11,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "aea6028d7eb1": {
+  "number": 12,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "2d301748d279": {
+  "number": 13,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "d64e2d8f261d": {
+  "number": 14,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "af783107e54a": {
+  "number": 15,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "59bab9727de5": {
+  "number": 16,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "bda565ba367b": {
+  "number": 17,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "7b731a7a63c6": {
+  "number": 18,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "f039e85fe5a1": {
+  "number": 19,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "1597fda3fff2": {
+  "number": 20,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "17d07b14d21b": {
+  "number": 21,
+  "callsign": "OPS",
+  "pitch": -3.0,
+  "formant": -2.0
+ },
+ "acd39ed98be8": {
+  "number": 22,
+  "callsign": "INTEL",
+  "pitch": 2.0,
+  "formant": 2.5
+ },
+ "e70110da76aa": {
+  "number": 23,
+  "callsign": "INTEL",
+  "pitch": 2.0,
+  "formant": 2.5
+ },
+ "eb9ce2b9e0a4": {
+  "number": 24,
+  "callsign": "R21",
+  "pitch": 1.5,
+  "formant": 1.5
+ },
+ "675d63513822": {
+  "number": 25,
+  "callsign": "R21",
+  "pitch": 1.5,
+  "formant": 1.5
+ },
+ "797601ea82af": {
+  "number": 26,
+  "callsign": "R21",
+  "pitch": 1.5,
+  "formant": 1.5
+ }
+}

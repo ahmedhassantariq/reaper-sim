@@ -1,0 +1,115 @@
+{
+  "id": "m05_bda",
+  "order": 5,
+  "title": "DAMAGE ASSESSMENT",
+  "type": "BDA / STRIKE",
+  "area": "VILLAGE EAST  /  COMPOUND DELTA",
+  "summary": "Watch another aircraft's bomb land on a compound, count what it did and report the BDA. If the target survived, finish it before it leaves.",
+  "situation": [
+    "A weapons cell (fictional) uses compound DELTA on the east edge of VILLAGE EAST. A box truck loaded with its stock is parked on the main road through the village, just west of the compound.",
+    "TALON 31, a pair of strike fighters, has been cleared to drop a GBU-12 on the compound this morning. They cannot stay to look at the result: you can.",
+    "Your job is the battle damage assessment (BDA): watch the impact, count what it destroyed, and say whether the truck survived. If it did, you will be cleared to re-attack it before it gets away."
+  ],
+  "intel": [
+    "TARGET: compound DELTA (marked) and the box truck on the main road ~80 m west of it. Several men of the cell are usually in the yard.",
+    "BDA: count STRUCTURES DESTROYED (houses down), VEHICLES DESTROYED and PERSONS DOWN at the impact, at NARO or narrower. Set the counts on the BDA form in COMMS and press SEND BDA. Count what you see; a guess costs points.",
+    "Anyone who leaves the site on foot afterwards is of interest: follow him and report where he goes (REPORT)."
+  ],
+  "roe": {
+    "weapons": "TIGHT",
+    "cde_max": 1,
+    "civilian_max": 0,
+    "clearance_s": 120,
+    "clear_after": "reattack",
+    "not_yet": "NEGATIVE. NO RE-ATTACK UNTIL YOUR BDA IS IN.",
+    "text": [
+      "WEAPONS TIGHT: no release until your BDA is in and OPS has approved a re-attack; then only on the truck, positively identified (track it until IDENTIFIED), CDE 1, after REQUEST CLEARANCE.",
+      "TALON 31's bomb is not yours: whatever it does is not on your ROE. Anything your weapon does is."
+    ]
+  },
+  "controller": "OPS",
+  "setting": {"day": 105, "utc": "11:30", "wind": [262, 8, 0], "time_limit_min": 45},
+  "aircraft": {"loadout": "hf4", "orbit_at": [15620.0, 2900.0], "radius_m": 2800, "alt_ft": 15000, "cue": "dz"},
+  "places": {
+    "dz": {"near": [15617.27, 2896.06], "label": "DELTA"},
+    "loader_home": {"near": [15545.33, 2863.02], "label": "", "hidden": true},
+    "truck_park": {"near": [15536.0, 2915.0], "label": "", "hidden": true, "exact": true},
+    "leader_home": {"near": [15389.58, 3090.25], "label": "", "hidden": true},
+    "west_road": {"near": [-3890.3, -1602.0], "label": "", "hidden": true}
+  },
+  "actors": {
+    "truck": {"kind": "vehicle", "type": "truck", "paint": [0.36, 0.38, 0.30], "park": "truck_park", "hostile": true},
+    "guard1": {"kind": "person", "variant": "man_work", "settlement": "V2_EAST", "home": "dz", "hostile": true},
+    "guard2": {"kind": "person", "variant": "man_casual_a", "settlement": "V2_EAST", "home": "dz", "hostile": true},
+    "guard3": {"kind": "person", "variant": "man_casual_b", "settlement": "V2_EAST", "home": "dz", "hostile": true},
+    "loader1": {"kind": "person", "variant": "man_work", "settlement": "V2_EAST", "home": "loader_home", "hostile": true},
+    "loader2": {"kind": "person", "variant": "man_casual_b", "settlement": "V2_EAST", "home": "loader_home", "hostile": true},
+    "leader": {"kind": "person", "variant": "man_casual_a", "settlement": "V2_EAST", "home": "leader_home", "hostile": true}
+  },
+  "replies": [["CLEAR", "REQUEST CLEARANCE"], ["REPORT", "REPORT LOCATION AT CROSSHAIR"], ["WILCO", "WILCO"]],
+  "objectives": [
+    {"id": "watch", "text": "Eyes on compound DELTA before the impact (MEDM or narrower, 20 s)", "kind": "observe", "place": "dz",
+     "seconds": 20, "max_fov": 6.0, "required": true, "state": "active"},
+    {"id": "eyes", "text": "Look at the impact site at NARO or narrower (30 s)", "kind": "observe", "place": "dz",
+     "seconds": 30, "max_fov": 1.6, "required": true},
+    {"id": "bda1", "text": "Send the BDA: count on the COMMS form, SEND BDA", "kind": "bda", "target": "truck", "needs": "eyes",
+     "required": true,
+     "ack": "COPY BDA. TRUCK INTACT. RE-ATTACK APPROVED: PID THE TRUCK AND REQUEST CLEARANCE BEFORE IT MOVES.",
+     "nack": "NEGATIVE. INTEL HAS THE TRUCK CREW ON THE PHONE. THE TRUCK IS NOT DESTROYED. LOOK AGAIN."},
+    {"id": "strike", "text": "Re-attack: destroy the truck (PID, clearance)", "kind": "destroy", "actor": "truck", "required": true},
+    {"id": "eyes2", "text": "Look at the truck after the strike (NARO or narrower, 20 s)", "kind": "observe", "actor": "truck",
+     "seconds": 20, "max_fov": 1.6, "required": true},
+    {"id": "bda2", "text": "Send the final BDA (everything since the first bomb)", "kind": "bda", "target": "truck", "needs": "eyes2",
+     "required": true,
+     "ack": "COPY FINAL BDA. GOOD EFFECT ON TARGET.",
+     "nack": "NEGATIVE. SAY AGAIN THE STATE OF THE TRUCK."},
+    {"id": "bedown", "text": "Optional: a man left the site. Follow him, crosshair on the house he goes into, REPORT", "kind": "report",
+     "place": "leader_home", "reply": "REPORT", "tol_m": 15, "max_fov": 6.0, "required": false,
+     "ack": "COPY. SURVIVOR'S BEDDOWN LOGGED.", "nack": "NEGATIVE. THAT IS NOT WHERE HE WENT."}
+  ],
+  "events": [
+    {"id": "start", "when": {"t_min": 0}, "do": [
+      {"actor": "guard1", "cmd": "place", "place": "dz", "off": [5.0, 8.0], "face": "place:dz"},
+      {"actor": "guard2", "cmd": "place", "place": "dz", "off": [-6.0, 7.0], "face": "place:dz"},
+      {"actor": "guard3", "cmd": "place", "place": "dz", "off": [1.0, -9.0], "face": "place:dz"},
+      {"actor": "loader1", "cmd": "place", "at": "actor:truck", "off": [-3.0, 3.0], "face": "actor:truck"},
+      {"actor": "loader2", "cmd": "place", "at": "actor:truck", "off": [3.5, -2.5], "face": "actor:truck"},
+      {"actor": "leader", "cmd": "place", "place": "dz", "off": [-17.0, -12.0], "face": "place:dz"},
+      {"radio": ["OPS", "R21, OPS. TALON 31, A PAIR OF STRIKE FIGHTERS, IS INBOUND WITH A GBU-12 ON COMPOUND DELTA, EAST EDGE OF VILLAGE EAST. WATCH THE IMPACT, THEN WE NEED YOUR BDA."]}]},
+    {"id": "inbound", "when": {"t_min": 1.5}, "do": [
+      {"radio": ["OPS", "R21, OPS. TALON 31 IS IN HOT. THIRTY SECONDS."]}]},
+    {"id": "impact", "when": {"t_min": 2.0}, "do": [
+      {"blast": "place:dz", "kind": "GBU12"},
+      {"objective": "watch", "set": "close"},
+      {"objective": "eyes", "set": "active"},
+      {"objective": "bda1", "set": "active"},
+      {"radio": ["OPS", "R21, OPS. TALON 31 REPORTS IMPACT. SEND YOUR BDA: STRUCTURES, VEHICLES, PERSONS DOWN, AND THE STATE OF THE TRUCK."]}]},
+    {"id": "survivor", "when": {"after": "impact", "delay_s": 25, "alive": "leader"}, "do": [
+      {"actor": "leader", "cmd": "walk_to", "to": "place:leader_home", "then": "house"},
+      {"objective": "bedown", "set": "active"},
+      {"radio": ["INTEL", "R21, INTEL. ONE OF THEM IS ON THE MOVE, WALKING AWAY FROM THE SITE. IF YOU CAN, SEE WHERE HE GOES."]}]},
+    {"id": "load", "when": {"after": "impact", "delay_s": 170}, "do": [
+      {"actor": "loader1", "cmd": "walk_to", "to": "actor:truck"},
+      {"actor": "loader2", "cmd": "walk_to", "to": "actor:truck"},
+      {"radio": ["OPS", "R21, OPS. TWO MEN ARE GOING BACK TO THE TRUCK."]}]},
+    {"id": "board1", "when": {"after": "load", "arrived": "loader1", "delay_s": 15}, "do": [
+      {"actor": "loader1", "cmd": "board", "car": "truck"}]},
+    {"id": "board2", "when": {"after": "load", "arrived": "loader2", "delay_s": 20}, "do": [
+      {"actor": "loader2", "cmd": "board", "car": "truck"}]},
+    {"id": "depart", "when": {"after": "board1", "arrived": "loader1", "delay_s": 10, "alive": "truck"}, "do": [
+      {"actor": "truck", "cmd": "drive_to", "to": "place:west_road"},
+      {"radio": ["OPS", "R21, OPS. THE TRUCK IS MOBILE, HEADING WEST. DON'T LOSE IT."]}]},
+    {"id": "reattack", "when": {"objective": "bda1", "is": "done"}, "do": [
+      {"objective": "strike", "set": "active"}]},
+    {"id": "struck", "when": {"objective": "strike", "is": "done"}, "do": [
+      {"objective": "eyes2", "set": "active"},
+      {"objective": "bda2", "set": "active"},
+      {"radio": ["OPS", "R21, OPS. SPLASH. KEEP EYES ON AND SEND THE FINAL BDA."]}]},
+    {"id": "escape", "when": {"after": "depart", "actor_far": ["truck", "dz", 4000], "alive": "truck"}, "do": [
+      {"end": "fail", "reason": "The truck got away."}]},
+    {"id": "escape2", "when": {"after": "depart", "arrived": "truck", "alive": "truck"}, "do": [
+      {"end": "fail", "reason": "The truck got away."}]}
+  ],
+  "success": "R21, OPS. BDA COMPLETE, TARGET DESTROYED. GOOD WORK. MISSION COMPLETE.",
+  "failure": "R21, OPS. WE'VE LOST IT. MISSION FAILED."
+}

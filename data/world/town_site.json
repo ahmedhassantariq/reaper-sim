@@ -1,0 +1,11 @@
+{
+ "comment": "Reserved site for the hand-built town (M2 step 3). The build flattens it and paints packed earth.",
+ "centre_east_north": [
+  -4100.0,
+  -1600.0
+ ],
+ "radius_m": 350.0,
+ "blend_m": 150.0,
+ "pad_height_m": 810.19,
+ "height_std_before_m": 2.18
+}

@@ -1,0 +1,44 @@
+{
+ "source": "Assem1.STEP (SolidWorks 2011 STEP, provided by the user): MQ-1 Predator assembly",
+ "scale": 1.3731471282936603,
+ "span_m": 20.1,
+ "length_m": 11.285126253462884,
+ "triangles": 65161,
+ "cg_note": "origin = estimated CG (30 % chord, fuselage centreline)",
+ "sensor_ball": [
+  0.0,
+  -1.3595478004712458,
+  -3.2725812292867102
+ ],
+ "prop_hub": [
+  0.0,
+  -0.3836744829844476,
+  6.462759166941496
+ ],
+ "wing_tip_left": [
+  -10.05,
+  -0.6308408940528734,
+  0.5538730311529944
+ ],
+ "wing_tip_right": [
+  10.05,
+  -0.6308408940528734,
+  0.5538730311529944
+ ],
+ "tail_low": [
+  2.5909126730296617,
+  -2.4226621443333487,
+  4.761814438315618
+ ],
+ "parts": [
+  "Launcher",
+  "Launcher_1",
+  "MQ1_Predator",
+  "MTS_Ball",
+  "MTS_Ball_Turret",
+  "hellfire",
+  "hellfire_1",
+  "hellfire_2",
+  "hellfire_3"
+ ]
+}
